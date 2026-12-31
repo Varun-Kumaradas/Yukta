@@ -4986,192 +4986,290 @@ var qrcode = function() {
     }
 
     async function generateVipCardPng(sub) {
-      const W = 1080, H = 1350;
+      // Standard ISO/IEC 7810 ID-1 ATM card proportion in Black & Silver Liquid Glass
+      const W = 1260, H = 800;
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
       const memberCode = getVipMemberCode(sub);
 
-      // 1. Warm Editorial Silk Backdrop
+      // 1. Deep Obsidian & Brushed Silver Studio Backdrop
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, '#F7EFE7');
-      bg.addColorStop(0.5, '#F2E5D9');
-      bg.addColorStop(1, '#EAD7C6');
+      bg.addColorStop(0, '#07080A');
+      bg.addColorStop(0.5, '#12151A');
+      bg.addColorStop(1, '#090A0D');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
+      // Luminous silver & platinum refraction orbs behind the translucent glass card
       [
-        { x: 180, y: 210, r: 360, c: 'rgba(181, 102, 74, 0.16)' },
-        { x: 920, y: 340, r: 340, c: 'rgba(214, 168, 122, 0.22)' },
-        { x: 240, y: 1120, r: 360, c: 'rgba(143, 59, 48, 0.14)' },
-        { x: 880, y: 1150, r: 320, c: 'rgba(255, 255, 255, 0.55)' }
+        { x: 190, y: 140, r: 360, c: 'rgba(220, 230, 245, 0.34)' },
+        { x: 1080, y: 160, r: 380, c: 'rgba(180, 195, 215, 0.30)' },
+        { x: 980, y: 690, r: 360, c: 'rgba(235, 242, 255, 0.28)' },
+        { x: 240, y: 690, r: 320, c: 'rgba(145, 160, 180, 0.24)' },
+        { x: 630, y: 400, r: 340, c: 'rgba(255, 255, 255, 0.14)' }
       ].forEach(b => {
         const rg = ctx.createRadialGradient(b.x, b.y, 10, b.x, b.y, b.r);
         rg.addColorStop(0, b.c);
-        rg.addColorStop(1, 'rgba(255,255,255,0)');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = rg;
         ctx.fillRect(0, 0, W, H);
       });
 
-      // 2. Outer Liquid Glass Card
-      const cx = 56, cy = 56, cw = W - 112, ch = H - 112;
+      // 2. Floating Smoked-Black & Silver Liquid Glass ATM Card (1120 x 688)
+      const cx = 70, cy = 56, cw = W - 140, ch = H - 112, cr = 46;
+
+      // Deep ambient drop shadow + translucent obsidian glass body
       ctx.save();
-      ctx.shadowColor = 'rgba(36, 26, 20, 0.15)';
-      ctx.shadowBlur = 52;
-      ctx.shadowOffsetY = 24;
-      drawRoundedRectPath(ctx, cx, cy, cw, ch, 54);
-      const gf = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch);
-      gf.addColorStop(0, 'rgba(255, 253, 250, 0.86)');
-      gf.addColorStop(1, 'rgba(255, 248, 242, 0.68)');
-      ctx.fillStyle = gf;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+      ctx.shadowBlur = 64;
+      ctx.shadowOffsetY = 28;
+      drawRoundedRectPath(ctx, cx, cy, cw, ch, cr);
+      const cardGrad = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch);
+      cardGrad.addColorStop(0, 'rgba(42, 46, 54, 0.56)');
+      cardGrad.addColorStop(0.45, 'rgba(16, 18, 22, 0.70)');
+      cardGrad.addColorStop(1, 'rgba(38, 42, 50, 0.54)');
+      ctx.fillStyle = cardGrad;
       ctx.fill();
       ctx.restore();
 
-      drawRoundedRectPath(ctx, cx, cy, cw, ch, 54);
+      // Clip interior liquid-glass refractions & specular glares to the card shape
+      ctx.save();
+      drawRoundedRectPath(ctx, cx, cy, cw, ch, cr);
+      ctx.clip();
+
+      // Internal silver-glass caustic blooms
+      [
+        { x: cx + cw * 0.14, y: cy + ch * 0.10, r: 440, c: 'rgba(255, 255, 255, 0.24)' },
+        { x: cx + cw * 0.88, y: cy + ch * 0.16, r: 380, c: 'rgba(210, 222, 238, 0.22)' },
+        { x: cx + cw * 0.80, y: cy + ch * 0.94, r: 380, c: 'rgba(195, 208, 226, 0.18)' },
+        { x: cx + cw * 0.18, y: cy + ch * 0.90, r: 300, c: 'rgba(255, 255, 255, 0.14)' }
+      ].forEach(b => {
+        const rg = ctx.createRadialGradient(b.x, b.y, 12, b.x, b.y, b.r);
+        rg.addColorStop(0, b.c);
+        rg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(cx, cy, cw, ch);
+      });
+
+      // Bold Liquid Glass diagonal specular reflection sweep
+      const sheen1 = ctx.createLinearGradient(cx, cy, cx + cw * 0.75, cy + ch * 0.82);
+      sheen1.addColorStop(0, 'rgba(255, 255, 255, 0.26)');
+      sheen1.addColorStop(0.22, 'rgba(235, 242, 255, 0.10)');
+      sheen1.addColorStop(0.42, 'rgba(255, 255, 255, 0.0)');
+      sheen1.addColorStop(0.68, 'rgba(220, 230, 245, 0.06)');
+      sheen1.addColorStop(1, 'rgba(255, 255, 255, 0.18)');
+      ctx.fillStyle = sheen1;
+      ctx.fillRect(cx, cy, cw, ch);
+
+      // Curved glass lens-refraction band across the upper half
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx + cw * 0.34, cy - 110, cw * 0.68, 290, -0.14, 0, Math.PI * 2);
+      const lensGrad = ctx.createLinearGradient(cx, cy, cx, cy + 260);
+      lensGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+      lensGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.05)');
+      lensGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = lensGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Subtle brushed-silver concentric luxury arcs on the right side
+      ctx.save();
+      ctx.strokeStyle = 'rgba(230, 238, 250, 0.08)';
+      ctx.lineWidth = 1.5;
+      for (let r = 120; r <= 540; r += 34) {
+        ctx.beginPath();
+        ctx.arc(cx + cw - 90, cy + ch * 0.52, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Crisp top specular glass edge highlight bar
+      const topHighlight = ctx.createLinearGradient(cx + 60, cy, cx + cw - 60, cy);
+      topHighlight.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      topHighlight.addColorStop(0.35, 'rgba(255, 255, 255, 0.85)');
+      topHighlight.addColorStop(0.65, 'rgba(220, 232, 248, 0.92)');
+      topHighlight.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = topHighlight;
+      ctx.fillRect(cx + 60, cy + 2, cw - 120, 3);
+
+      // Bottom subtle chrome rim reflection
+      const botHighlight = ctx.createLinearGradient(cx + 120, cy + ch, cx + cw - 120, cy + ch);
+      botHighlight.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      botHighlight.addColorStop(0.5, 'rgba(215, 226, 240, 0.45)');
+      botHighlight.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = botHighlight;
+      ctx.fillRect(cx + 120, cy + ch - 4, cw - 240, 2.5);
+
+      ctx.restore(); // end card clip
+
+      // Specular silver-chrome outer glass border + inner hairline bevel
+      drawRoundedRectPath(ctx, cx, cy, cw, ch, cr);
       ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+      const borderGrad = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch);
+      borderGrad.addColorStop(0, 'rgba(255, 255, 255, 0.82)');
+      borderGrad.addColorStop(0.35, 'rgba(182, 194, 210, 0.38)');
+      borderGrad.addColorStop(0.65, 'rgba(240, 246, 255, 0.72)');
+      borderGrad.addColorStop(1, 'rgba(170, 182, 198, 0.44)');
+      ctx.strokeStyle = borderGrad;
       ctx.stroke();
 
-      // 3. Header: YUKTA Logo + VIP DROP CLUB Pill
+      drawRoundedRectPath(ctx, cx + 10, cy + 10, cw - 20, ch - 20, cr - 8);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.stroke();
+
+      // 3. Top Row: YUKTA Emblem & Silver Wordmark (Left) + Frosted Silver VIP DROP CLUB Pill (Right)
       let logoImg = null;
       try { logoImg = await loadImageElement(resolveImg('asset:logo-emblem')); } catch {}
       if (logoImg) {
-        const lh = 70;
+        // Subtle frosted glass circular backing so emblem pops cleanly on obsidian glass
+        const badgeR = 36;
+        const bx = cx + 56 + badgeR, by = cy + 48 + badgeR;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.stroke();
+        ctx.restore();
+
+        const lh = 56;
         const lw = Math.round((logoImg.width / Math.max(1, logoImg.height)) * lh);
-        ctx.drawImage(logoImg, cx + 48, cy + 42, lw, lh);
-        ctx.fillStyle = '#241C16';
+        ctx.drawImage(logoImg, bx - lw / 2, by - lh / 2, lw, lh);
+
+        ctx.fillStyle = '#F8FAFC';
         ctx.font = '600 40px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(cms.settings.brandName || 'YUKTA', cx + 64 + lw, cy + 80);
-        ctx.fillStyle = 'rgba(36, 28, 22, 0.56)';
-        ctx.font = '600 14px "Plus Jakarta Sans", -apple-system, sans-serif';
-        ctx.fillText((cms.settings.tagline || 'HERITAGE IN EVERY STITCH').toUpperCase(), cx + 64 + lw, cy + 104);
+        ctx.fillText(cms.settings.brandName || 'YUKTA', cx + 146, cy + 84);
+        ctx.fillStyle = 'rgba(218, 226, 238, 0.62)';
+        ctx.font = '600 13px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText((cms.settings.tagline || 'HERITAGE IN EVERY STITCH').toUpperCase(), cx + 146, cy + 106);
       } else {
-        ctx.fillStyle = '#241C16';
+        ctx.fillStyle = '#F8FAFC';
         ctx.font = '600 42px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(cms.settings.brandName || 'YUKTA', cx + 48, cy + 86);
+        ctx.fillText(cms.settings.brandName || 'YUKTA', cx + 56, cy + 92);
       }
 
+      // Frosted Liquid Glass Silver VIP DROP CLUB Pill
       const pillText = 'VIP DROP CLUB';
-      ctx.font = '700 15px "Plus Jakarta Sans", -apple-system, sans-serif';
-      const pw = ctx.measureText(pillText).width + 44;
-      drawRoundedRectPath(ctx, cx + cw - 48 - pw, cy + 50, pw, 44, 22);
-      ctx.fillStyle = '#241C16';
+      ctx.font = '700 14px "Plus Jakarta Sans", -apple-system, sans-serif';
+      const pillW = ctx.measureText(pillText).width + 52;
+      const pillX = cx + cw - 56 - pillW;
+      const pillY = cy + 54;
+      drawRoundedRectPath(ctx, pillX, pillY, pillW, 44, 22);
+      const pillGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY + 44);
+      pillGrad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+      pillGrad.addColorStop(1, 'rgba(185, 198, 214, 0.10)');
+      ctx.fillStyle = pillGrad;
       ctx.fill();
-      ctx.fillStyle = '#FFFDF9';
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(240, 246, 255, 0.52)';
+      ctx.stroke();
+      ctx.fillStyle = '#F8FAFC';
       ctx.textAlign = 'center';
-      ctx.fillText(pillText, cx + cw - 48 - pw / 2, cy + 77);
+      ctx.fillText(pillText, pillX + pillW / 2, pillY + 27);
       ctx.textAlign = 'left';
 
-      // 4. Centerpiece Dark-Espresso Frosted Membership Pass
-      const px = cx + 48, py = cy + 148, pw2 = cw - 96, ph = 590;
-      ctx.save();
-      ctx.shadowColor = 'rgba(36, 24, 18, 0.22)';
-      ctx.shadowBlur = 40;
-      ctx.shadowOffsetY = 16;
-      drawRoundedRectPath(ctx, px, py, pw2, ph, 38);
-      const pGrad = ctx.createLinearGradient(px, py, px + pw2, py + ph);
-      pGrad.addColorStop(0, '#241C16');
-      pGrad.addColorStop(0.55, '#33241C');
-      pGrad.addColorStop(1, '#4A2B21');
-      ctx.fillStyle = pGrad;
+      // 4. Clean Private Early Access Strip
+      const privY = cy + 186;
+      ctx.fillStyle = '#D5DFEC';
+      ctx.font = '700 14px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('PRIVATE EARLY ACCESS MEMBERSHIP', cx + 62, privY);
+      ctx.fillStyle = 'rgba(220, 229, 242, 0.62)';
+      ctx.font = '600 14px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('EARLY WHATSAPP PREVIEWS · BEFORE PUBLIC INSTAGRAM DROPS', cx + 62, privY + 26);
+
+      // 5. Embossed Metallic-Silver ATM Card Member Number (Centerpiece)
+      const numY = cy + 324;
+      ctx.fillStyle = 'rgba(210, 220, 235, 0.56)';
+      ctx.font = '700 13px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('UNIQUE MEMBER NUMBER', cx + 62, numY - 46);
+
+      // Frosted translucent silver-glass strip behind the member number
+      const stripW = 580, stripH = 86;
+      drawRoundedRectPath(ctx, cx + 56, numY - 30, stripW, stripH, 22);
+      const stripGrad = ctx.createLinearGradient(cx + 56, numY - 30, cx + 56 + stripW, numY + 56);
+      stripGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+      stripGrad.addColorStop(0.5, 'rgba(220, 230, 245, 0.08)');
+      stripGrad.addColorStop(1, 'rgba(255, 255, 255, 0.14)');
+      ctx.fillStyle = stripGrad;
       ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(240, 246, 255, 0.42)';
+      ctx.stroke();
+
+      // Chrome-silver metallic text for the VIP code
+      const spacedCode = String(memberCode || 'YK-VIP-0000').replace(/-/g, '  ·  ');
+      ctx.save();
+      ctx.shadowColor = 'rgba(225, 236, 255, 0.42)';
+      ctx.shadowBlur = 14;
+      ctx.font = '700 44px ui-monospace, SFMono-Regular, Menlo, monospace';
+      const numGrad = ctx.createLinearGradient(cx + 80, numY - 10, cx + 80, numY + 34);
+      numGrad.addColorStop(0, '#FFFFFF');
+      numGrad.addColorStop(0.55, '#E2E9F2');
+      numGrad.addColorStop(1, '#B8C4D4');
+      ctx.fillStyle = numGrad;
+      ctx.fillText(spacedCode, cx + 84, numY + 28);
       ctx.restore();
 
-      // Subtle inner gold hairline border
-      drawRoundedRectPath(ctx, px + 14, py + 14, pw2 - 28, ph - 28, 28);
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = 'rgba(232, 198, 160, 0.32)';
-      ctx.stroke();
+      // Replaced privilege line right beneath the number
+      ctx.fillStyle = '#E6EEF8';
+      ctx.font = 'italic 600 28px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Small batch priority.', cx + 62, numY + 106);
 
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#E5B88E';
-      ctx.font = '700 17px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText('PRIVATE EARLY ACCESS MEMBERSHIP', W / 2, py + 84);
-
-      // Member Name
-      const displayName = String(sub.name || 'Valued Member').trim();
-      ctx.fillStyle = '#FFFDF9';
-      ctx.font = displayName.length > 18
-        ? '600 54px "Cormorant Garamond", Georgia, serif'
-        : '600 66px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(displayName, W / 2, py + 172);
-
-      // Subtle gold divider
-      ctx.strokeStyle = 'rgba(232, 198, 160, 0.3)';
+      // 6. Bottom ATM Card Metadata Row (Member · Member Since · Access · Handle)
+      const bottomDividerY = cy + ch - 134;
+      const divGrad = ctx.createLinearGradient(cx + 56, bottomDividerY, cx + cw - 56, bottomDividerY);
+      divGrad.addColorStop(0, 'rgba(235, 242, 255, 0.34)');
+      divGrad.addColorStop(0.65, 'rgba(235, 242, 255, 0.14)');
+      divGrad.addColorStop(1, 'rgba(235, 242, 255, 0)');
+      ctx.strokeStyle = divGrad;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(W / 2 - 140, py + 214);
-      ctx.lineTo(W / 2 + 140, py + 214);
+      ctx.moveTo(cx + 56, bottomDividerY);
+      ctx.lineTo(cx + cw - 56, bottomDividerY);
       ctx.stroke();
 
-      // Unique Member Number Pill (no size priority)
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      const metaLabelY = cy + ch - 94;
+      const metaValY = cy + ch - 52;
+
+      // Column 1: Member Name
+      const displayName = String(sub.name || 'VIP Member').trim();
+      ctx.fillStyle = 'rgba(210, 220, 235, 0.54)';
+      ctx.font = '700 12px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('MEMBER', cx + 62, metaLabelY);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = displayName.length > 20
+        ? '600 32px "Cormorant Garamond", Georgia, serif'
+        : '600 40px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(displayName, cx + 62, metaValY);
+
+      // Column 2: Member Since
+      const sinceLabel = new Date(sub.joinedAt || Date.now()).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }).toUpperCase();
+      ctx.fillStyle = 'rgba(210, 220, 235, 0.54)';
+      ctx.font = '700 12px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('MEMBER SINCE', cx + 520, metaLabelY);
+      ctx.fillStyle = '#E8EEF6';
+      ctx.font = '600 22px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText(sinceLabel, cx + 520, metaValY - 4);
+
+      // Column 3: Pass Tier
+      ctx.fillStyle = 'rgba(210, 220, 235, 0.54)';
+      ctx.font = '700 12px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('PASS', cx + 715, metaLabelY);
+      ctx.fillStyle = '#D5DFEC';
+      ctx.font = '700 20px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.fillText('FIRST ACCESS', cx + 715, metaValY - 4);
+
+      // Column 4 (Bottom-Right): Clean Handle
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(225, 234, 246, 0.72)';
       ctx.font = '600 15px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText('UNIQUE MEMBER NUMBER', W / 2, py + 266);
-
-      const codeBoxW = 460, codeBoxH = 92;
-      const codeBoxX = (W - codeBoxW) / 2, codeBoxY = py + 290;
-      drawRoundedRectPath(ctx, codeBoxX, codeBoxY, codeBoxW, codeBoxH, 24);
-      ctx.fillStyle = 'rgba(255, 253, 250, 0.11)';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = 'rgba(229, 184, 142, 0.65)';
-      ctx.stroke();
-
-      ctx.fillStyle = '#FFFDF9';
-      ctx.font = '700 44px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.fillText(memberCode, W / 2, codeBoxY + 61);
-
-      // Joined date & VIP perks
-      const joinedLabel = new Date(sub.createdAt || Date.now()).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }).toUpperCase();
-      ctx.fillStyle = '#E5B88E';
-      ctx.font = '600 15px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText(`MEMBER SINCE ${joinedLabel}  ·  FIRST ACCESS PASS`, W / 2, py + 440);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-      ctx.font = '500 20px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText('Early WhatsApp previews before public Instagram drops', W / 2, py + 494);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
-      ctx.font = '500 18px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText('Small-batch 100% pure cotton kurtas · Handcrafted in Kerala', W / 2, py + 532);
-
-      // 5. Curated Lookbook Preview Strip (3 real catalog shots)
-      const stripY = py + ph + 34;
-      const stripH = 296;
-      const gap = 20;
-      const thumbW = Math.floor((pw2 - gap * 2) / 3);
-      const previewProds = cms.products.slice(0, 3);
-      for (let i = 0; i < previewProds.length; i++) {
-        const tx = px + i * (thumbW + gap);
-        let pImg = null;
-        try { pImg = await loadImageElement(resolveImg((previewProds[i].images || [])[0])); } catch {}
-        ctx.save();
-        drawRoundedRectPath(ctx, tx, stripY, thumbW, stripH, 26);
-        ctx.clip();
-        if (pImg) {
-          const scale = Math.max(thumbW / pImg.width, stripH / pImg.height);
-          const dw = pImg.width * scale;
-          const dh = pImg.height * scale;
-          ctx.drawImage(pImg, tx + (thumbW - dw) / 2, stripY, dw, dh);
-        } else {
-          ctx.fillStyle = '#E5D8CC';
-          ctx.fillRect(tx, stripY, thumbW, stripH);
-        }
-        ctx.restore();
-        drawRoundedRectPath(ctx, tx, stripY, thumbW, stripH, 26);
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-        ctx.stroke();
-      }
-
-      // 6. Footer
-      ctx.fillStyle = 'rgba(36, 28, 22, 0.72)';
-      ctx.font = '600 19px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText('Keep this VIP Pass for private drop invites & priority reservations', W / 2, cy + ch - 68);
-      ctx.fillStyle = 'rgba(36, 28, 22, 0.5)';
-      ctx.font = '500 16px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillText(`${cms.settings.instagramHandle || '@yukta_online'}  ·  WhatsApp +91 83048 99800  ·  ${cms.settings.location || 'Kozhikode, Kerala'}`, W / 2, cy + ch - 34);
+      ctx.fillText(`${cms.settings.instagramHandle || '@yukta_online'}`, cx + cw - 58, metaValY - 4);
       ctx.textAlign = 'left';
 
       return canvas.toDataURL('image/png');
@@ -7556,16 +7654,16 @@ var qrcode = function() {
       const waMsg = `Hi ${sub.name}! Welcome to the ${cms.settings.brandName} VIP Drop Club ✨ Your unique VIP Member Number is ${code}. Keep this pass for private early access before our next pure cotton kurta series goes live on Instagram!`;
       return `
         <div class="fixed inset-0 z-[65] bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4" data-backdrop="true" data-action="close-vip-card">
-          <div class="glass-strong rounded-[32px] max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 animate-fade space-y-4">
+          <div class="glass-strong rounded-[32px] max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 animate-fade space-y-4">
             <div class="flex items-center justify-between gap-3">
               <div>
-                <p class="text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold">VIP Drop Club Pass</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold">VIP Drop Club Pass · Black &amp; Silver Glass</p>
                 <h2 class="font-serif text-2xl font-semibold text-ink leading-tight">${esc(sub.name)} · <span class="font-mono text-base">${esc(code)}</span></h2>
               </div>
               <button type="button" data-action="close-vip-card" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center hover:bg-white shrink-0">${icon('x', 'w-4 h-4')}</button>
             </div>
 
-            <div class="rounded-[24px] overflow-hidden bg-white/50 border border-white/85 shadow-sm aspect-[4/5] flex items-center justify-center">
+            <div class="rounded-[24px] overflow-hidden bg-black/20 border border-white/85 shadow-sm aspect-[126/80] flex items-center justify-center">
               ${ui.vipCardLoading || !ui.vipCardDataUrl ? `
                 <div class="text-center p-6 space-y-2">
                   <div class="w-8 h-8 mx-auto rounded-full border-2 border-terracotta border-t-transparent animate-spin"></div>
