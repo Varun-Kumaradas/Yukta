@@ -1043,28 +1043,28 @@
         <section id="top" class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 pt-0 sm:pt-4 pb-6 sm:pb-8">
           <div id="hero-carousel" class="relative rounded-none sm:rounded-[34px] overflow-hidden border-y border-x-0 sm:border border-white/85 shadow-[0_24px_68px_rgba(36,28,22,0.16)] bg-[#EFE7DF] min-h-[calc(100svh-104px)] sm:min-h-[540px] lg:min-h-[600px] flex items-end select-none">
             <!-- Slide 1: Studio Limestone Campaign (All 5 Kurtas) -->
-            <div data-hero-slide="0" data-style-label="Studio Edit" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-100 z-[1]">
-              <img src="${resolveImg('asset:ny2027-mobile')}" alt="YUKTA Happy New Year — Studio Edit"
+            <div data-hero-slide="0" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-100 z-[1]">
+              <img src="${resolveImg('asset:ny2027-mobile')}" alt="YUKTA Happy New Year — Look 1"
                 class="block sm:hidden w-full h-full object-cover object-top" />
-              <img src="${resolveImg('asset:ny2027-desktop')}" alt="YUKTA Happy New Year — Studio Edit"
+              <img src="${resolveImg('asset:ny2027-desktop')}" alt="YUKTA Happy New Year — Look 1"
                 class="hidden sm:block w-full h-full object-cover object-center" />
             </div>
 
-            <!-- Slide 2: Mediterranean Sandstone Courtyard (Resort Edit) -->
-            <div data-hero-slide="1" data-style-label="Resort Edit" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0">
-              <img src="${resolveImg('asset:banner-2')}" alt="YUKTA Happy New Year — Mediterranean Resort Edit"
+            <!-- Slide 2: Mediterranean Sandstone Courtyard (Look 2) -->
+            <div data-hero-slide="1" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0">
+              <img src="${resolveImg('asset:banner-2')}" alt="YUKTA Happy New Year — Look 2"
                 class="w-full h-full object-cover object-center" />
             </div>
 
-            <!-- Slide 3: Concrete & Olive Atrium (Atelier Edit) -->
-            <div data-hero-slide="2" data-style-label="Atelier Edit" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0">
-              <img src="${resolveImg('asset:banner-3')}" alt="YUKTA Happy New Year — Concrete Atrium Atelier Edit"
+            <!-- Slide 3: Concrete & Olive Atrium (Look 3) -->
+            <div data-hero-slide="2" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0">
+              <img src="${resolveImg('asset:banner-3')}" alt="YUKTA Happy New Year — Look 3"
                 class="w-full h-full object-cover object-center" />
             </div>
 
-            <!-- Slide 4: Golden-Hour Kerala Heritage Veranda (Heritage Edit) -->
-            <div data-hero-slide="3" data-style-label="Heritage Edit" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0">
-              <img src="${resolveImg('asset:banner-4')}" alt="YUKTA Happy New Year — Kerala Heritage Edit"
+            <!-- Slide 4: Golden-Hour Kerala Heritage Veranda (Look 4) -->
+            <div data-hero-slide="3" class="hero-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0">
+              <img src="${resolveImg('asset:banner-4')}" alt="YUKTA Happy New Year — Look 4"
                 class="w-full h-full object-cover object-center" />
             </div>
 
@@ -1084,9 +1084,6 @@
 
             <!-- Top-right Carousel Style Indicator & Prev/Next Controls -->
             <div class="absolute top-4 right-4 sm:top-7 sm:right-8 z-[3] flex items-center gap-2">
-              <span id="hero-style-badge" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full glass-pill text-ink text-[10px] font-semibold uppercase tracking-[0.18em]">
-                Studio Edit · 1 / 4
-              </span>
               <button type="button" id="hero-prev" aria-label="Previous banner" class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-ink hover:bg-white transition shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
               </button>
@@ -1117,10 +1114,10 @@
 
               <!-- Carousel Slide Dots -->
               <div class="flex items-center gap-2 self-center sm:self-end px-3 py-2 rounded-full bg-ink/45 backdrop-blur-md border border-white/25">
-                <button type="button" data-hero-dot="0" aria-label="Studio Edit banner" class="h-2 w-6 rounded-full bg-white transition-all duration-300"></button>
-                <button type="button" data-hero-dot="1" aria-label="Resort Edit banner" class="h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
-                <button type="button" data-hero-dot="2" aria-label="Atelier Edit banner" class="h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
-                <button type="button" data-hero-dot="3" aria-label="Heritage Edit banner" class="h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
+                <button type="button" data-hero-dot="0" aria-label="Banner 1" class="h-2 w-6 rounded-full bg-white transition-all duration-300"></button>
+                <button type="button" data-hero-dot="1" aria-label="Banner 2" class="h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
+                <button type="button" data-hero-dot="2" aria-label="Banner 3" class="h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
+                <button type="button" data-hero-dot="3" aria-label="Banner 4" class="h-2 w-2 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300"></button>
               </div>
             </div>
           </div>
@@ -2252,11 +2249,6 @@
         dot.classList.toggle('w-2', !active);
         dot.classList.toggle('bg-white/45', !active);
       });
-      const badge = document.getElementById('hero-style-badge');
-      if (badge) {
-        const label = slides[heroSlideIndex].getAttribute('data-style-label') || 'Lookbook';
-        badge.textContent = `${label} · ${heroSlideIndex + 1} / ${slides.length}`;
-      }
     }
 
     function restartHeroAutoTimer() {
