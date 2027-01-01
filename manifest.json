@@ -1,0 +1,36 @@
+{
+  "name": "YUKTA — Heritage in Every Stitch",
+  "short_name": "YUKTA",
+  "description": "Handpicked pure cotton floral kurtas from Kozhikode, Kerala.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5ECE4",
+  "theme_color": "#F5ECE4",
+  "icons": [
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Shop New Drop",
+      "short_name": "Shop",
+      "url": "/#collections"
+    },
+    {
+      "name": "VIP Drop Club",
+      "short_name": "VIP Club",
+      "url": "/#vip-drop-club"
+    },
+    {
+      "name": "Track My Order",
+      "short_name": "Track",
+      "url": "/?track="
+    }
+  ]
+}
